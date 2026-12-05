@@ -1,6 +1,6 @@
 {
-  "enabled": false,
-  "version": "2026-12-05-draft-2",
+  "enabled": true,
+  "version": "2026-12-05-inquiry-3",
   "controller": "HAEDAB(해답) / PLAYS",
   "retentionMonths": 3,
   "collectionPurpose": "SNS 마케팅·채널 운영, 숏폼 콘텐츠 제작, 팝업스토어 기획·공간 섭외 및 브랜드 협업에 관한 문의 확인, 상담·견적 안내와 답변",
@@ -11,13 +11,9 @@
     "문의 내용"
   ],
   "thirdParty": {
-    "required": true,
-    "recipient": "",
-    "purpose": "",
-    "items": [],
-    "retentionMonths": 3,
-    "necessity": "",
-    "refusalConsequence": ""
+    "required": false,
+    "enabled": false,
+    "mode": "separate-consent-before-sharing"
   },
   "marketing": {
     "purpose": "PLAYS SNS 마케팅·콘텐츠 제작, 팝업스토어·브랜드 협업 및 이벤트·혜택 안내",

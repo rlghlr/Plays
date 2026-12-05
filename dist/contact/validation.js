@@ -19,21 +19,15 @@ function validateInquiry(input) {
   const message=text('message');
   if(message.length<10 || message.length>3000 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(message)) errors.message='문의 내용은 10~3,000자로 입력해 주세요.';
   if(input.privacyConsent!==true) errors.privacyConsent='개인정보 수집·이용에 동의해 주세요.';
-  if(input.thirdPartyConsent!==true) errors.thirdPartyConsent='개인정보 제3자 제공에 동의해 주세요.';
+
   if(company && input.companyConsent!==true) errors.companyConsent='회사명 수집·이용에 동의하거나 회사명 입력란을 비워 주세요.';
   for(const key of ['companyConsent','marketingConsent','marketingSmsConsent','marketingEmailConsent'])if(typeof input[key]!=='boolean') errors[key]='선택 동의 여부를 확인해 주세요.';
   if((input.marketingSmsConsent===true||input.marketingEmailConsent===true)&&input.marketingConsent!==true) errors.marketingConsent='광고 수신을 원하면 마케팅 목적 개인정보 이용에도 동의해 주세요. 원하지 않으면 수신 매체를 해제해 주세요.';
   if(text('website')) errors.form='접수할 수 없습니다. 이메일로 문의해 주세요.';
-  return {errors,data:{company,name,phone,email:email.replace(/@.*/, '@'+(domain||'').toLowerCase()),message,privacyConsent:input.privacyConsent===true,thirdPartyConsent:input.thirdPartyConsent===true,companyConsent:Boolean(company)&&input.companyConsent===true,marketingConsent:input.marketingConsent===true,marketingSmsConsent:input.marketingSmsConsent===true,marketingEmailConsent:input.marketingEmailConsent===true}};
+  return {errors,data:{company,name,phone,email:email.replace(/@.*/, '@'+(domain||'').toLowerCase()),message,privacyConsent:input.privacyConsent===true,thirdPartyConsent:false,companyConsent:Boolean(company)&&input.companyConsent===true,marketingConsent:input.marketingConsent===true,marketingSmsConsent:input.marketingSmsConsent===true,marketingEmailConsent:input.marketingEmailConsent===true}};
 }
 function policyReady(policy) {
-  const t=policy.thirdParty;
-  return policy.enabled===true && policy.retentionMonths===3 && t?.required===true &&
-    typeof t.recipient==='string' && t.recipient.trim().length>0 &&
-    typeof t.purpose==='string' && t.purpose.trim().length>0 &&
-    Array.isArray(t.items) && t.items.length>0 && t.retentionMonths===3 &&
-    typeof t.necessity==='string' && t.necessity.trim().length>0 &&
-    typeof t.refusalConsequence==='string' && t.refusalConsequence.trim().length>0;
+  return policy.enabled===true && policy.retentionMonths===3 && policy.thirdParty?.required===false && policy.thirdParty?.enabled===false && policy.thirdParty?.mode==='separate-consent-before-sharing';
 }
 function expiresAfterThreeMonths(date) {
   const out=new Date(date.getTime()+9*3600000);const day=out.getUTCDate();out.setUTCDate(1);out.setUTCMonth(out.getUTCMonth()+3);

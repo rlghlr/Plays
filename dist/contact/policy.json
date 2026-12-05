@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "version": "2026-12-05-inquiry-3",
+  "version": "2026-12-05-inquiry-4",
   "controller": "HAEDAB(해답) / PLAYS",
   "retentionMonths": 3,
   "collectionPurpose": "SNS 마케팅·채널 운영, 숏폼 콘텐츠 제작, 팝업스토어 기획·공간 섭외 및 브랜드 협업에 관한 문의 확인, 상담·견적 안내와 답변",
@@ -43,6 +43,7 @@
     "items": [
       "회사명 또는 브랜드명"
     ],
-    "retentionMonths": 3
+    "retentionMonths": 3,
+    "withoutConsent": "문의 접수 가능, 회사명 전송·저장 제외"
   }
 }

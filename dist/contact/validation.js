@@ -6,7 +6,7 @@ function validateInquiry(input) {
   const errors = {};
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {errors:{form:'올바른 문의를 입력해 주세요.'}};
   const text = key => typeof input[key] === 'string' ? input[key].trim().normalize('NFC') : '';
-  const company = text('company');
+  const company = input.companyConsent===true ? text('company') : '';
   if(company.length>100 || (company && (!/[\p{L}\p{N}]/u.test(company) || !/^[\p{L}\p{M}\p{N} &().,'’·_+\/-]+$/u.test(company)))) errors.company='회사명은 문자·숫자와 회사명에 쓰이는 기호로 100자 이내 입력해 주세요.';
   const name = text('name');
   // Unicode letters/marks support Korean and international names; no digits or markup.
@@ -20,8 +20,7 @@ function validateInquiry(input) {
   if(message.length<10 || message.length>3000 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(message)) errors.message='문의 내용은 10~3,000자로 입력해 주세요.';
   if(input.privacyConsent!==true) errors.privacyConsent='개인정보 수집·이용에 동의해 주세요.';
 
-  if(company && input.companyConsent!==true) errors.companyConsent='회사명 수집·이용에 동의하거나 회사명 입력란을 비워 주세요.';
-  for(const key of ['companyConsent','marketingConsent','marketingSmsConsent','marketingEmailConsent'])if(typeof input[key]!=='boolean') errors[key]='선택 동의 여부를 확인해 주세요.';
+  for(const key of ['companyConsent','marketingConsent','marketingSmsConsent','marketingEmailConsent'])if(input[key]!==undefined && typeof input[key]!=='boolean') errors[key]='선택 동의 여부를 확인해 주세요.';
   if((input.marketingSmsConsent===true||input.marketingEmailConsent===true)&&input.marketingConsent!==true) errors.marketingConsent='광고 수신을 원하면 마케팅 목적 개인정보 이용에도 동의해 주세요. 원하지 않으면 수신 매체를 해제해 주세요.';
   if(text('website')) errors.form='접수할 수 없습니다. 이메일로 문의해 주세요.';
   return {errors,data:{company,name,phone,email:email.replace(/@.*/, '@'+(domain||'').toLowerCase()),message,privacyConsent:input.privacyConsent===true,thirdPartyConsent:false,companyConsent:Boolean(company)&&input.companyConsent===true,marketingConsent:input.marketingConsent===true,marketingSmsConsent:input.marketingSmsConsent===true,marketingEmailConsent:input.marketingEmailConsent===true}};

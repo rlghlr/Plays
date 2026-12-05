@@ -1,4 +1,4 @@
-import './validation.js?v=7';
+import './validation.js?v=8';
 const dialog=document.querySelector('#inquiry-dialog');
 let opener=null,oldOverflow='';
 function openInquiry(trigger){if(dialog.open)return;opener=trigger||document.activeElement;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();dialog.querySelector('.modal-close').focus();}
@@ -14,7 +14,7 @@ const button=document.querySelector('#submit-button');
 const status=document.querySelector('#form-status');
 let ready=false,version='',requestId=crypto.randomUUID();
 const fields=['company','name','phone','email','message'];
-function payload(){const data=Object.fromEntries(new FormData(form));data.phone=PlaysValidation.phoneDigits(data.phone||'');for(const k of ['privacyConsent','companyConsent','marketingConsent','marketingSmsConsent','marketingEmailConsent'])data[k]=form.elements[k].checked;return data;}
+function payload(){const data=Object.fromEntries(new FormData(form));data.phone=PlaysValidation.phoneDigits(data.phone||'');for(const k of ['privacyConsent','companyConsent','marketingConsent','marketingSmsConsent','marketingEmailConsent'])data[k]=form.elements[k].checked;if(!data.companyConsent)data.company='';return data;}
 function errorsFor(errors){for(const name of fields){const message=errors[name]||'';document.getElementById(name+'-error').textContent=message;form.elements[name].setAttribute('aria-invalid',String(Boolean(message)));}document.querySelector('#consent-error').textContent=errors.privacyConsent||errors.companyConsent||errors.marketingConsent||errors.marketingSmsConsent||errors.marketingEmailConsent||'';status.textContent=errors.form||'';}
 function validateField(name){const errors=PlaysValidation.validateInquiry(payload()).errors;document.getElementById(name+'-error').textContent=errors[name]||'';form.elements[name].setAttribute('aria-invalid',String(Boolean(errors[name])));}
 function formatPhoneInput(input){

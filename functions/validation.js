@@ -4,14 +4,12 @@ function validateInquiry(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {errors:{form:'올바른 문의를 입력해 주세요.'}};
   const text = key => typeof input[key] === 'string' ? input[key].trim().normalize('NFC') : '';
   const company = text('company');
-  if(company.length>100 || /[<>\u0000-\u001F\u007F]/.test(company)) errors.company='회사명은 특수 제어문자 없이 100자 이내로 입력해 주세요.';
+  if(company.length>100 || (company && (!/[\p{L}\p{N}]/u.test(company) || !/^[\p{L}\p{M}\p{N} &().,'’·_+\/-]+$/u.test(company)))) errors.company='회사명은 문자·숫자와 회사명에 쓰이는 기호로 100자 이내 입력해 주세요.';
   const name = text('name');
   // Unicode letters/marks support Korean and international names; no digits or markup.
   if (!/^[\p{L}\p{M}][\p{L}\p{M} .’'·-]{0,49}$/u.test(name)) errors.name='이름은 문자·공백 등으로 1~50자 이내 입력해 주세요.';
-  const rawPhone=text('phone');
-  let phone=rawPhone.replace(/[\s()-]/g,'');
-  if(phone.startsWith('+82')) phone='0'+phone.slice(3);
-  if(!/^010\d{8}$/.test(phone) || !/^[+\d\s()-]+$/.test(rawPhone)) errors.phone='010으로 시작하는 휴대폰 번호 11자리를 입력해 주세요.';
+  const phone=typeof input.phone==='string'?input.phone:'';
+  if(!/^010[0-9]{8}$/.test(phone)) errors.phone='010으로 시작하는 숫자 11자리만 입력해 주세요.';
   const email=text('email');
   const [local,domain,...extra]=email.split('@');
   if(email.length>254 || !local || local.length>64 || !domain || extra.length || !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local) || local.startsWith('.') || local.endsWith('.') || local.includes('..') || !/^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/.test(domain)) errors.email='올바른 이메일 주소를 입력해 주세요.';

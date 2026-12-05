@@ -1,4 +1,4 @@
-import './validation.js';
+import './validation.js?v=3';
 const dialog=document.querySelector('#inquiry-dialog');
 let opener=null,oldOverflow='';
 function openInquiry(trigger){if(dialog.open)return;opener=trigger||document.activeElement;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();dialog.querySelector('.modal-close').focus();}

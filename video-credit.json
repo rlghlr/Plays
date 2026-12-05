@@ -1,13 +1,29 @@
 {
-  "hero": {
-    "file": "dist/assets/plays-product-creator.mp4",
-    "poster": "dist/assets/plays-product-creator.jpg",
-    "source": "https://www.pexels.com/video/a-vlogger-recording-a-video-while-showing-a-cosmetic-product-12433101/",
-    "download": "https://videos.pexels.com/video-files/12433101/12433101-hd_1920_1080_30fps.mp4",
-    "creator": "Hanna Pad",
-    "license": "https://www.pexels.com/license/",
-    "purpose": "Product content creator filming a cosmetic product; illustrative stock footage, not a PLAYS client project",
-    "encoding": "1920x1080 H.264, muted, 30fps, faststart, CRF23"
-  },
+  "hero": "dist/assets/plays-connected-experiences.mp4",
+  "poster": "dist/assets/plays-connected-experiences.jpg",
+  "concept": "관심사 기반 브랜드 경험: 현장의 콘텐츠 공유 → 패션 공간에서의 교류 → 공동 창작 체험",
+  "license": "https://www.pexels.com/license/",
+  "disclaimer": "Illustrative stock, not PLAYS client work or endorsement",
+  "sources": [
+    {
+      "id": 13082739,
+      "author": "Gilmer Diaz Estela",
+      "url": "https://www.pexels.com/video/recording-concert-on-phone-13082739/",
+      "segment": "0-6s"
+    },
+    {
+      "id": 5704938,
+      "author": "Anastasia Shuraeva",
+      "url": "https://www.pexels.com/video/people-having-conversation-while-choosing-clothes-5704938/",
+      "segment": "5-15s"
+    },
+    {
+      "id": 8808409,
+      "author": "ANTONI SHKRABA production",
+      "url": "https://www.pexels.com/video/people-painting-together-8808409/",
+      "segment": "1-11s"
+    }
+  ],
+  "encoding": "1080p H264 30fps silent; 0.6s crossfades",
   "updated": "2026-12-05"
 }

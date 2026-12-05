@@ -1,9 +1,9 @@
 {
   "enabled": false,
-  "version": "2026-12-05-draft-1",
+  "version": "2026-12-05-draft-2",
   "controller": "HAEDAB(해답) / PLAYS",
   "retentionMonths": 3,
-  "collectionPurpose": "문의 확인, 상담 및 답변",
+  "collectionPurpose": "SNS 마케팅·채널 운영, 숏폼 콘텐츠 제작, 팝업스토어 기획·공간 섭외 및 브랜드 협업에 관한 문의 확인, 상담·견적 안내와 답변",
   "collectionItems": [
     "이름",
     "휴대폰 번호",
@@ -20,21 +20,33 @@
     "refusalConsequence": ""
   },
   "marketing": {
-    "purpose": "PLAYS 서비스·프로젝트·이벤트 안내 및 광고성 정보 전송",
+    "purpose": "PLAYS SNS 마케팅·콘텐츠 제작, 팝업스토어·브랜드 협업 및 이벤트·혜택 안내",
     "items": [
       "이름",
       "휴대폰 번호",
       "이메일 주소"
     ],
     "channels": [
-      "SMS",
+      "SMS/MMS",
       "email"
     ],
     "required": false,
     "retentionMonths": 3,
-    "withdrawalContact": "dbdudals99@naver.com"
+    "withdrawalContact": "dbdudals99@naver.com",
+    "separateChannelConsent": true,
+    "retentionStart": "문의 접수일",
+    "nightSms": false
   },
   "optionalCollectionItems": [
     "회사명"
-  ]
+  ],
+  "collectionRetention": "접수일로부터 최대 3개월, 목적 달성 또는 동의 철회로 불필요해지면 먼저 파기",
+  "companyCollection": {
+    "required": false,
+    "purpose": "소속 회사·브랜드 확인 및 맞춤 상담",
+    "items": [
+      "회사명 또는 브랜드명"
+    ],
+    "retentionMonths": 3
+  }
 }

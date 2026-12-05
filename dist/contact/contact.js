@@ -1,4 +1,4 @@
-import './validation.js?v=3';
+import './validation.js?v=4';
 const dialog=document.querySelector('#inquiry-dialog');
 let opener=null,oldOverflow='';
 function openInquiry(trigger){if(dialog.open)return;opener=trigger||document.activeElement;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();dialog.querySelector('.modal-close').focus();}
@@ -14,33 +14,35 @@ const button=document.querySelector('#submit-button');
 const status=document.querySelector('#form-status');
 let ready=false,version='',requestId=crypto.randomUUID();
 const fields=['company','name','phone','email','message'];
-function payload(){const data=Object.fromEntries(new FormData(form));for(const k of ['privacyConsent','thirdPartyConsent','marketingConsent'])data[k]=form.elements[k].checked;return data;}
+function payload(){const data=Object.fromEntries(new FormData(form));data.phone=PlaysValidation.phoneDigits(data.phone||'');for(const k of ['privacyConsent','thirdPartyConsent','marketingConsent'])data[k]=form.elements[k].checked;return data;}
 function errorsFor(errors){for(const name of fields){const message=errors[name]||'';document.getElementById(name+'-error').textContent=message;form.elements[name].setAttribute('aria-invalid',String(Boolean(message)));}document.querySelector('#consent-error').textContent=errors.privacyConsent||errors.thirdPartyConsent||errors.marketingConsent||'';status.textContent=errors.form||'';}
 function validateField(name){const errors=PlaysValidation.validateInquiry(payload()).errors;document.getElementById(name+'-error').textContent=errors[name]||'';form.elements[name].setAttribute('aria-invalid',String(Boolean(errors[name])));}
+function formatPhoneInput(input){
+ const count=input.value.slice(0,input.selectionStart).replace(/[^0-9]/g,'').length;
+ input.value=PlaysValidation.formatPhone(input.value);
+ let position=0,digits=0;
+ while(position<input.value.length && digits<Math.min(count,11)){if(/[0-9]/.test(input.value[position]))digits++;position++;}
+ input.setSelectionRange(position,position);
+}
 for(const name of fields){
  const input=form.elements[name];
- input.addEventListener('input',event=>{
-  if(event.isComposing)return;
-  if(name==='phone'){
-   const pos=input.selectionStart;const before=input.value.slice(0,pos).replace(/[^0-9]/g,'').length;
-   input.value=input.value.replace(/[^0-9]/g,'').slice(0,11);
-   input.setSelectionRange(Math.min(before,11),Math.min(before,11));
-  }
-  validateField(name);
- });
- input.addEventListener('compositionend',()=>{
-  if(name==='phone')input.value=input.value.replace(/[^0-9]/g,'').slice(0,11);
-  validateField(name);
- });
+ input.addEventListener('input',event=>{if(event.isComposing)return;if(name==='phone')formatPhoneInput(input);validateField(name);});
+ input.addEventListener('compositionend',()=>{if(name==='phone')formatPhoneInput(input);validateField(name);});
  input.addEventListener('blur',()=>validateField(name));
 }
+form.elements.phone.addEventListener('beforeinput',event=>{
+ const input=event.currentTarget,start=input.selectionStart,end=input.selectionEnd;
+ if(start!==end)return;
+ if(event.inputType==='deleteContentBackward' && input.value[start-1]==='-'){
+  event.preventDefault();input.setRangeText('',Math.max(0,start-2),start,'start');formatPhoneInput(input);validateField('phone');
+ }else if(event.inputType==='deleteContentForward' && input.value[start]==='-'){
+  event.preventDefault();input.setRangeText('',start,Math.min(input.value.length,start+2),'start');formatPhoneInput(input);validateField('phone');
+ }
+});
 form.elements.phone.addEventListener('paste',event=>{
- event.preventDefault();
- const input=event.currentTarget;
+ event.preventDefault();const input=event.currentTarget;
  const pasted=event.clipboardData.getData('text').replace(/[^0-9]/g,'');
- input.setRangeText(pasted,input.selectionStart,input.selectionEnd,'end');
- input.value=input.value.replace(/[^0-9]/g,'').slice(0,11);
- validateField('phone');
+ input.setRangeText(pasted,input.selectionStart,input.selectionEnd,'end');formatPhoneInput(input);validateField('phone');
 });
 form.elements.message.addEventListener('input',()=>{document.querySelector('#counter').textContent=`${form.elements.message.value.length.toLocaleString()} / 3,000`;});
 async function init(){try{const draft=await fetch('/contact/policy.json',{cache:'no-store'});if(!draft.ok||!(await draft.json()).enabled)return;const r=await fetch('/api/inquiries',{cache:'no-store'});if(!r.ok)return;const p=await r.json();if(!p.enabled)return;version=p.version;const box=document.querySelector('#third-party-details');box.replaceChildren();for(const text of [`제공받는 자: ${p.thirdParty.recipient}`,`제공 목적: ${p.thirdParty.purpose}`,`제공 항목: ${p.thirdParty.items.join(', ')}`,'보유기간: 접수일로부터 3개월 또는 목적 달성 시 중 먼저 도래하는 시점.',`동의 거부 권리 및 불이익: ${p.thirdParty.refusalConsequence}`]){const line=document.createElement('p');line.textContent=text;box.append(line);}form.elements.thirdPartyConsent.disabled=false;ready=true;button.disabled=false;button.firstElementChild.textContent='문의 보내기';document.querySelector('#availability').hidden=true;}catch{/* Remain closed until the verified policy is available. */}}

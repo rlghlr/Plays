@@ -1,4 +1,7 @@
 'use strict';
+function phoneDigits(value){return String(value).replace(/[^0-9]/g,'').slice(0,11);}
+function formatPhone(value){const d=phoneDigits(value);return d.length<=3?d:d.length<=7?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);}
+
 function validateInquiry(input) {
   const errors = {};
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {errors:{form:'올바른 문의를 입력해 주세요.'}};
@@ -34,5 +37,5 @@ function expiresAfterThreeMonths(date) {
   const out=new Date(date.getTime()+9*3600000);const day=out.getUTCDate();out.setUTCDate(1);out.setUTCMonth(out.getUTCMonth()+3);
   const end=new Date(Date.UTC(out.getUTCFullYear(),out.getUTCMonth()+1,0)).getUTCDate();out.setUTCDate(Math.min(day,end));return new Date(out.getTime()-9*3600000);
 }
-if(typeof module!=='undefined') module.exports={validateInquiry,policyReady,expiresAfterThreeMonths};
-else globalThis.PlaysValidation={validateInquiry};
+if(typeof module!=='undefined') module.exports={validateInquiry,policyReady,expiresAfterThreeMonths,phoneDigits,formatPhone};
+else globalThis.PlaysValidation={validateInquiry,phoneDigits,formatPhone};

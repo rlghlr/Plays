@@ -1,0 +1,55 @@
+{
+  "version": 3,
+  "phi": 1.61803398875,
+  "base": 16,
+  "spacing": [
+    6.111456,
+    9.888544,
+    16,
+    25.888544,
+    41.888544,
+    67.777088,
+    109.665632,
+    177.44272
+  ],
+  "typography": {
+    "major": [
+      16,
+      25.888544,
+      41.888544,
+      67.777088
+    ],
+    "intermediate": "sqrt(phi) and quarter-step optical scale",
+    "bodyLineHeight": 1.61803398875
+  },
+  "layout": {
+    "heroColumns": "1.61803398875fr 1fr",
+    "serviceColumns": "1.61803398875fr 1fr",
+    "serviceImageRatio": 1.61803398875,
+    "portraitHeroRatio": 0.61803398875
+  },
+  "responsive": "Stack primary columns at 900px; keep body >=16px; small type >=12.578px; borders and accessibility targets use optical constraints.",
+  "images": [
+    {
+      "role": "hero",
+      "prompt": "Create a premium photorealistic editorial photograph for PLAYS, a Korean brand connecting online stories and shared offline experiences. Portrait 4:5 composition. Scene: a beautifully designed Seoul creative pop-up gathering inside a warm concrete and dark timber gallery, a sculptural burnt-orange fabric installation sweeps from overhead toward a communal table. Four naturally dressed Korean adults in their twenties to forties are casually sharing an art and object experience, seen from a respectful medium-wide distance, candid not posed, natural anatomy. Architectural magazine photography, warm late afternoon light, deep charcoal shadows, soft ivory, rich vermilion orange accents, tactile natural materials, subtle film grain. Elegant spatial depth, a sense of human connection. Leave upper portion relatively calm for optional editorial text. No text, no letters, no signage, no logos, no watermark. Entirely new artwork, not a screenshot, not a collage.",
+      "method": "built-in image_gen",
+      "asset": "dist/assets/plays-connection-v3.webp",
+      "generatedConcept": true
+    },
+    {
+      "role": "shop",
+      "prompt": "Create a premium landscape 1.618:1 photorealistic editorial photograph for PLAYS SHOP, a creative social content studio in Seoul. Close medium view of a stylish worktable where two Korean creators collaboratively film an artisan ceramic object using a small camera on a tabletop tripod and a phone on a clean mount. Natural hands, plausible equipment, partial people only, focus on making a story together. A laptop turned away with no readable interface. Restrained charcoal background, warm ivory plaster, burnt-orange paper backdrop, brushed metal, sunlit texture. Magazine quality, contemporary authentic working scene, cinematic natural light, no stock-photo handshakes, no text, no logos, no UI overlays, no watermarks. Composition must crop gracefully to a wide golden ratio banner.",
+      "method": "built-in image_gen",
+      "asset": "dist/assets/plays-story-v3.webp",
+      "generatedConcept": true
+    },
+    {
+      "role": "realm",
+      "prompt": "Create a premium landscape 1.618:1 photorealistic architectural editorial photograph for PLAYS REALM, an interest-led pop-up and rentable event space in Seoul. Wide view of an intimate contemporary listening and design pop-up in a renovated concrete gallery, modular ivory display plinths, vinyl listening station, warm timber communal table, sculptural burnt-orange curtain, several Korean adult visitors casually enjoying objects and talking in pairs. Welcoming and thoughtfully curated, understated not luxury retail, believable human anatomy and architecture. Warm natural light from a large side window, charcoal shadows, ivory and terracotta palette, exquisite tactile detail. No readable signage, text, logos, watermarks or lettering. Make the physical space and shared interest feel central.",
+      "method": "built-in image_gen",
+      "asset": "dist/assets/plays-realm-v3.webp",
+      "generatedConcept": true
+    }
+  ]
+}

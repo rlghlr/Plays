@@ -17,10 +17,10 @@
 npm install -g firebase-tools
 firebase login
 firebase projects:list
-firebase deploy --only hosting --project YOUR_FIREBASE_PROJECT_ID
+firebase deploy --only hosting --project plays-d9e4f
 ```
 
-`YOUR_FIREBASE_PROJECT_ID`를 실제 프로젝트 ID로 교체합니다. 프로젝트 ID와 계정이 아직 지정되지 않아 실제 Firebase 배포 및 도메인 변경은 수행하지 않았습니다.
+배포 대상은 `plays-d9e4f`입니다. 배포 설정은 완료했으며, 실제 배포 및 도메인 이전 완료 여부는 Firebase Hosting 콘솔에서 확인해야 합니다.
 
 ## 도메인 이관
 1. Firebase 기본 Hosting 주소에서 홈 및 하위 페이지, 영상 로딩을 확인합니다.

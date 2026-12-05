@@ -1,9 +1,18 @@
 import './validation.js';
+const dialog=document.querySelector('#inquiry-dialog');
+let opener=null,oldOverflow='';
+function openInquiry(trigger){if(dialog.open)return;opener=trigger||document.activeElement;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();dialog.querySelector('.modal-close').focus();}
+function closeInquiry(){dialog.close();}
+dialog.querySelector('.modal-close').addEventListener('click',closeInquiry);
+dialog.addEventListener('close',()=>{document.body.style.overflow=oldOverflow;if(opener instanceof HTMLElement)opener.focus();if(new URL(location.href).searchParams.has('inquiry')){const url=new URL(location.href);url.searchParams.delete('inquiry');history.replaceState(null,'',url);}});
+dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeInquiry();});
+document.querySelectorAll('a[href="/contact/"]').forEach(link=>{link.setAttribute('aria-haspopup','dialog');link.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();openInquiry(link);});});
+if(new URL(location.href).searchParams.get('inquiry')==='1')openInquiry();
 const form=document.querySelector('#inquiry-form');
 const button=document.querySelector('#submit-button');
 const status=document.querySelector('#form-status');
 let ready=false,version='',requestId=crypto.randomUUID();
-const fields=['name','phone','email','message'];
+const fields=['company','name','phone','email','message'];
 function payload(){const data=Object.fromEntries(new FormData(form));for(const k of ['privacyConsent','thirdPartyConsent','marketingConsent'])data[k]=form.elements[k].checked;return data;}
 function errorsFor(errors){for(const name of fields){const message=errors[name]||'';document.getElementById(name+'-error').textContent=message;form.elements[name].setAttribute('aria-invalid',String(Boolean(message)));}document.querySelector('#consent-error').textContent=errors.privacyConsent||errors.thirdPartyConsent||errors.marketingConsent||'';status.textContent=errors.form||'';}
 for(const name of fields)form.elements[name].addEventListener('blur',()=>{const errors=PlaysValidation.validateInquiry(payload()).errors;document.getElementById(name+'-error').textContent=errors[name]||'';form.elements[name].setAttribute('aria-invalid',String(Boolean(errors[name])));});

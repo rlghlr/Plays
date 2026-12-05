@@ -3,6 +3,8 @@ function validateInquiry(input) {
   const errors = {};
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {errors:{form:'올바른 문의를 입력해 주세요.'}};
   const text = key => typeof input[key] === 'string' ? input[key].trim().normalize('NFC') : '';
+  const company = text('company');
+  if(company.length>100 || /[<>\u0000-\u001F\u007F]/.test(company)) errors.company='회사명은 특수 제어문자 없이 100자 이내로 입력해 주세요.';
   const name = text('name');
   // Unicode letters/marks support Korean and international names; no digits or markup.
   if (!/^[\p{L}\p{M}][\p{L}\p{M} .’'·-]{0,49}$/u.test(name)) errors.name='이름은 문자·공백 등으로 1~50자 이내 입력해 주세요.';
@@ -19,7 +21,7 @@ function validateInquiry(input) {
   if(input.thirdPartyConsent!==true) errors.thirdPartyConsent='개인정보 제3자 제공에 동의해 주세요.';
   if(typeof input.marketingConsent!=='boolean') errors.marketingConsent='마케팅 수신 동의 여부를 확인해 주세요.';
   if(text('website')) errors.form='접수할 수 없습니다. 이메일로 문의해 주세요.';
-  return {errors,data:{name,phone,email:email.replace(/@.*/, '@'+(domain||'').toLowerCase()),message,privacyConsent:input.privacyConsent===true,thirdPartyConsent:input.thirdPartyConsent===true,marketingConsent:input.marketingConsent===true}};
+  return {errors,data:{company,name,phone,email:email.replace(/@.*/, '@'+(domain||'').toLowerCase()),message,privacyConsent:input.privacyConsent===true,thirdPartyConsent:input.thirdPartyConsent===true,marketingConsent:input.marketingConsent===true}};
 }
 function policyReady(policy) {
   const t=policy.thirdParty;

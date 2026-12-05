@@ -5,7 +5,7 @@ function openInquiry(trigger){if(dialog.open)return;opener=trigger||document.act
 function closeInquiry(){dialog.close();document.body.style.overflow=oldOverflow;}
 dialog.addEventListener('cancel',event=>{event.preventDefault();closeInquiry();});
 dialog.querySelector('.modal-close').addEventListener('click',closeInquiry);
-dialog.addEventListener('close',()=>{if(dialog.open)return;document.body.style.overflow=oldOverflow;if(opener instanceof HTMLElement)opener.focus();if(new URL(location.href).searchParams.has('inquiry')){const url=new URL(location.href);url.searchParams.delete('inquiry');history.replaceState(null,'',url);}});
+dialog.addEventListener('close',()=>{if(dialog.open)return;document.body.style.overflow=oldOverflow;if(opener instanceof HTMLElement)opener.focus();if(new URL(location.href).searchParams.has('inquiry')){const url=new URL(location.href);url.searchParams.delete('inquiry');history.replaceState(null,'',url);}location.reload();});
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeInquiry();});
 document.querySelectorAll('a[href="/contact/"]').forEach(link=>{link.setAttribute('aria-haspopup','dialog');link.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();openInquiry(link);});});
 if(new URL(location.href).searchParams.get('inquiry')==='1')openInquiry();

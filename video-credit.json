@@ -1,18 +1,13 @@
 {
-  "sources": [
-    {
-      "url": "https://www.pexels.com/video/friends-posing-in-photoshoot-at-studio-6261136/",
-      "creator": "cottonbro studio"
-    },
-    {
-      "url": "https://www.pexels.com/video/6261141/",
-      "creator": "cottonbro studio"
-    },
-    {
-      "url": "https://www.pexels.com/video/group-of-friends-taking-selfie-5708805/",
-      "creator": "Polina Tankilevitch"
-    }
-  ],
-  "license": "Pexels License",
-  "usage": "Concept footage, not actual PLAYS collaborations"
+  "hero": {
+    "file": "dist/assets/plays-product-creator.mp4",
+    "poster": "dist/assets/plays-product-creator.jpg",
+    "source": "https://www.pexels.com/video/a-vlogger-recording-a-video-while-showing-a-cosmetic-product-12433101/",
+    "download": "https://videos.pexels.com/video-files/12433101/12433101-hd_1920_1080_30fps.mp4",
+    "creator": "Hanna Pad",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "Product content creator filming a cosmetic product; illustrative stock footage, not a PLAYS client project",
+    "encoding": "1920x1080 H.264, muted, 30fps, faststart, CRF23"
+  },
+  "updated": "2026-12-05"
 }

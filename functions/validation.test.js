@@ -1,0 +1,11 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {validateInquiry,policyReady,expiresAfterThreeMonths}=require('./validation');
+const valid={name:'테스트 담당자',phone:'010-0000-0000',email:'test+plays@example.com',message:'서비스 관련 문의 테스트입니다.',privacyConsent:true,thirdPartyConsent:true,marketingConsent:false,website:''};
+test('valid input normalizes phone and optional marketing remains false',()=>{const r=validateInquiry(valid);assert.deepEqual(r.errors,{});assert.equal(r.data.phone,'01000000000');assert.equal(r.data.marketingConsent,false);});
+test('international names and Korean +82 phone are supported',()=>{assert.deepEqual(validateInquiry({...valid,name:"Élodie O’Connor",phone:'+82 10 0000 0000'}).errors,{});});
+test('malformed, long and blank input is rejected on server',()=>{for(const [key,value] of [['name','<script>'],['name','  '],['phone','010abc00000000'],['phone','0101234567'],['email','a..b@example.com'],['email','a@-example.com'],['email','a@b'],['message','short'],['message','x'.repeat(3001)]])assert.ok(validateInquiry({...valid,[key]:value}).errors[key],key+':'+value.slice(0,20));});
+test('mandatory consents cannot be bypassed with strings',()=>{for(const key of ['privacyConsent','thirdPartyConsent'])assert.ok(validateInquiry({...valid,[key]:'true'}).errors[key]);});
+test('honeypot and malformed marketing value rejected',()=>{assert.ok(validateInquiry({...valid,website:'spam'}).errors.form);assert.ok(validateInquiry({...valid,marketingConsent:'false'}).errors.marketingConsent);});
+test('policy stays closed without actual recipient and purpose',()=>{const p=require('./contact-policy.json');assert.equal(policyReady(p),false);assert.equal(policyReady({...p,enabled:true}),false);});
+test('three calendar months clamps month-end without overflow',()=>{assert.equal(expiresAfterThreeMonths(new Date('2026-01-31T05:00:00Z')).toISOString(),'2026-04-30T05:00:00.000Z');assert.equal(expiresAfterThreeMonths(new Date('2026-12-05T06:00:00Z')).toISOString(),'2027-03-05T06:00:00.000Z');});
+test('browser and server validation sources match',()=>{const fs=require('node:fs'),path=require('node:path');assert.equal(fs.readFileSync(path.join(__dirname,'validation.js'),'utf8'),fs.readFileSync(path.join(__dirname,'../dist/contact/validation.js'),'utf8'));});

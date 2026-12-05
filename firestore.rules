@@ -10,7 +10,10 @@ service cloud.firestore {
       allow write: if collection in ['services', 'projects', 'posts'] && isAdmin();
     }
     match /inquiries/{id} {
-      allow read, update, delete: if isAdmin();
+      allow read: if isAdmin() && resource.data.expiresAt > request.time;
+      allow update: if isAdmin() && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin();
       // Creation is server-only: validate input and enforce abuse protection there.
       allow create: if false;
     }

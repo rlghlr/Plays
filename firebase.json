@@ -18,12 +18,33 @@
         ]
       }
     ],
-    "site": "plays-d9e4f"
+    "site": "plays-d9e4f",
+    "rewrites": [
+      {
+        "source": "/api/inquiries",
+        "function": {
+          "functionId": "submitInquiry",
+          "region": "asia-northeast3"
+        }
+      }
+    ]
   },
   "firestore": {
     "database": "(default)",
     "location": "asia-northeast3",
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
-  }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "inquiries",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.test.js",
+        "*-debug.log"
+      ]
+    }
+  ]
 }

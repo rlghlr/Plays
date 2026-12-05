@@ -19,5 +19,11 @@
       }
     ],
     "site": "plays-d9e4f"
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "asia-northeast3",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
   }
 }

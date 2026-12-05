@@ -1,0 +1,66 @@
+[
+  {
+    "collection": "services",
+    "id": "story",
+    "data": {
+      "title": "이야기의 영향력을 키우다.",
+      "description": "브랜드와 개인의 이야기가 더 큰 영향력을 발휘할 수 있도록 온라인 마케팅 솔루션을 제공합니다.",
+      "published": true,
+      "sortOrder": 0
+    }
+  },
+  {
+    "collection": "services",
+    "id": "place",
+    "data": {
+      "title": "같은 공간, 새로운 경험.",
+      "description": "브랜드와 개인이 함께하는 공간을 만들어 창의적이고 다채로운 경험을 공유합니다.",
+      "published": true,
+      "sortOrder": 1
+    }
+  },
+  {
+    "collection": "projects",
+    "id": "culture",
+    "data": {
+      "title": "날씨 너무 좋잖아? 옥상으로 따라와!",
+      "description": "루프탑에서 만나는 새로운 문화.",
+      "category": "culture",
+      "published": true,
+      "sortOrder": 0
+    }
+  },
+  {
+    "collection": "projects",
+    "id": "art",
+    "data": {
+      "title": "함께 그림을 완성해 나가다",
+      "description": "관객의 참여로 완성되는 공동 아트.",
+      "category": "art",
+      "published": true,
+      "sortOrder": 1
+    }
+  },
+  {
+    "collection": "projects",
+    "id": "gaming",
+    "data": {
+      "title": "내가 SKT1이다",
+      "description": "게임을 통해 함께 즐기는 경험.",
+      "category": "gaming",
+      "published": true,
+      "sortOrder": 2
+    }
+  },
+  {
+    "collection": "projects",
+    "id": "local",
+    "data": {
+      "title": "어딘가에서 지켜보고 있다",
+      "description": "지역 상권을 잇는 도심 탐색형 이벤트.",
+      "category": "local",
+      "published": true,
+      "sortOrder": 3
+    }
+  }
+]
